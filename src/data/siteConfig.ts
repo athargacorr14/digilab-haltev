@@ -46,7 +46,7 @@ export interface PortfolioProject {
   tags: string[];
   platforms: PlatformType[];
   image?: string;
-  visualVariant?: 'edutech' | 'analytics' | 'landing';
+  visualVariant?: 'landing';
   liveUrl?: string;
   year: string;
   industry: string;
@@ -76,13 +76,15 @@ export interface ClientLogo {
   featured: boolean;
 }
 
+export type TeamGroup = 'leadership' | 'engineering';
+
 export interface TeamMember {
   id: string;
+  group: TeamGroup;
   name: string;
   role: string;
-  discipline: string;
   initials: string;
-  experience: string;
+  experience?: string;
 }
 
 /**
@@ -428,169 +430,16 @@ export const IMPACT_STATS = [
   },
 ];
 
+/** Company names published on https://haltev.id (client logos and testimonials). */
 export const CLIENT_LOGOS: ClientLogo[] = [
-  { id: 'nusapay', name: 'NusaPay', sector: 'Fintech', featured: true },
-  { id: 'medilink', name: 'MediLink Care', sector: 'Healthcare', featured: true },
-  { id: 'logitrack', name: 'LogiTrack ID', sector: 'Logistics', featured: true },
-  { id: 'urbanmart', name: 'UrbanMart', sector: 'Retail', featured: true },
-  { id: 'artha', name: 'ArthaBank', sector: 'Banking', featured: true },
-  { id: 'halocargo', name: 'HaloCargo', sector: 'Supply Chain', featured: true },
-  { id: 'energrid', name: 'EnerGrid', sector: 'Energy', featured: true },
-  { id: 'karyakita', name: 'KaryaKita', sector: 'HR Tech', featured: false },
-  { id: 'sehatpro', name: 'SehatPro', sector: 'Telehealth', featured: false },
-  { id: 'belanjaku', name: 'BelanjaKu', sector: 'Commerce', featured: false },
-  { id: 'transkota', name: 'TransKota', sector: 'Mobility', featured: false },
-  { id: 'eduhub', name: 'EduHub Nusantara', sector: 'EdTech', featured: false },
-  { id: 'propertiku', name: 'PropertiKu', sector: 'PropTech', featured: false },
-  { id: 'sentrakirim', name: 'SentraKirim', sector: 'Courier', featured: false },
-  { id: 'finvest', name: 'Finvest Asia', sector: 'WealthTech', featured: false },
+  { id: 'siemens', name: 'Siemens', sector: 'Industrial Technology', featured: true },
+  { id: 'kalbe', name: 'Kalbe', sector: 'Healthcare', featured: true },
+  { id: 'peruri', name: 'PERURI', sector: 'State-Owned Enterprise', featured: true },
+  { id: 'mrt', name: 'MRT Jakarta', sector: 'Transportation', featured: true },
+  { id: 'lionwings', name: 'Lion Wings', sector: 'Consumer Goods', featured: true },
 ];
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
-  {
-    id: "p1",
-    slug: "nusapay-superwallet",
-    clientName: "NusaPay",
-    title: "NusaPay Digital Banking",
-    subtitle: "A banking app for QRIS payments, savings goals, and tracking your money.",
-    category: "Mobile App",
-    tags: ["Fintech", "Digital Banking"],
-    platforms: ["android", "ios"],
-    image: "/images/portfolio_finpay_mobile_1795856883504.jpg",
-    year: "2025",
-    industry: "Financial Services",
-    impactMetric: "2.4M+ people make payments every month",
-    overview: "We rebuilt NusaPay's mobile banking app so users can pay with QRIS, track their money, and set savings goals, all in one fast app.",
-    challenge: "The old app took 4 seconds to open, and many new users gave up during identity checks.",
-    solution: "We rebuilt the app with a cleaner structure, sign-up with fingerprint or face, and balances that update instantly.",
-    outcomes: [
-      "41% fewer users quit during sign-up within 60 days",
-      "99.97% of sessions run without crashing on 140+ phone models",
-      "4.8 average rating on the App Store and Google Play",
-    ],
-    techStack: ["Flutter", "Go", "PostgreSQL", "Redis", "Kubernetes"],
-    serviceSlug: "build-applications",
-  },
-  {
-    id: "p2",
-    slug: "medilink-telehealth-suite",
-    clientName: "MediLink Care",
-    title: "MediLink Telehealth Suite",
-    subtitle: "An online consultation system for doctors and a companion app for patients.",
-    category: "Web Platform",
-    tags: ["Healthcare", "Telemedicine"],
-    platforms: ["android", "ios", "web"],
-    image: "/images/portfolio_medconnect_platform_1795856883816.jpg",
-    year: "2025",
-    industry: "Healthcare",
-    impactMetric: "180K+ online consultations every month",
-    overview: "One web dashboard for doctors and one mobile app for patients, used across 38 partner clinics for video consultations, digital prescriptions, and health monitoring.",
-    challenge: "Doctors had to switch between three separate tools for schedules, medical notes, and video calls.",
-    solution: "We designed and built one workspace for doctors, with built-in video calls and prescriptions sent straight to the pharmacy.",
-    outcomes: [
-      "35% less admin work per consultation",
-      "Patient data and lab results sync automatically, with no retyping",
-      "Full activity records and access control for every clinic branch",
-    ],
-    techStack: ["React", "TypeScript", "Node.js", "WebRTC", "PostgreSQL"],
-    serviceSlug: "product-design",
-  },
-  {
-    id: "p3",
-    slug: "logitrack-fleet-command",
-    clientName: "LogiTrack ID",
-    title: "LogiTrack Fleet Command",
-    subtitle: "Live tracking for shipments across Indonesia's islands, with smarter route planning.",
-    category: "Enterprise & AI",
-    tags: ["Logistics", "Supply Chain"],
-    platforms: ["web", "android"],
-    image: "/images/portfolio_logitrack_fleet_1795856883400.jpg",
-    year: "2024",
-    industry: "Logistics & Distribution",
-    impactMetric: "22% fewer trucks driving empty",
-    overview: "A control center that tracks 1,400+ vehicles and containers across Indonesia, predicts delays with AI, and records proof of delivery from drivers.",
-    challenge: "The dispatch team tracked inter-island shipments with spreadsheets and WhatsApp messages.",
-    solution: "We built a live tracking system and an easy-to-read dispatch screen that flags problems early, plus a tablet view for the field team.",
-    outcomes: [
-      "Live GPS and port traffic for 18 hubs",
-      "22% better fuel and route efficiency in the first quarter",
-      "Invoice checking cut from 5 days to 4 hours",
-    ],
-    techStack: ["Next.js", "Go", "TimescaleDB", "Kafka", "GCP"],
-    serviceSlug: "redesign-applications",
-  },
-  {
-    id: "p4",
-    slug: "urbanmart-omnichannel-commerce",
-    clientName: "UrbanMart",
-    title: "UrbanMart Omnichannel App",
-    subtitle: "A shopping app with fast search and one-tap checkout.",
-    category: "Mobile App",
-    tags: ["E-Commerce", "Lifestyle"],
-    platforms: ["android", "ios"],
-    image: "/images/portfolio_retail_commerce_1795856884271.jpg",
-    year: "2024",
-    industry: "Retail & Lifestyle",
-    impactMetric: "54% more people complete checkout",
-    overview: "A shopping app for a multi-brand lifestyle retailer that links live store stock with personal style picks and instant courier pickup.",
-    challenge: "Slow product filters and a long checkout made more than 68% of shoppers leave their carts.",
-    solution: "We made search instant, cut checkout down to 2 steps, and combined loyalty points for online and in-store shopping.",
-    outcomes: [
-      "54% more mobile checkouts completed",
-      "Search and filters respond in under 0.12 seconds",
-      "1.1M+ app installs in the first 8 months",
-    ],
-    techStack: ["React Native", "TypeScript", "Elasticsearch", "Node.js"],
-    serviceSlug: "build-applications",
-  },
-  {
-    id: "p5",
-    slug: "eduhub-learning-ecosystem",
-    clientName: "EduHub Nusantara",
-    title: "EduHub Campus & LMS",
-    subtitle: "A learning platform for coding bootcamps, live classes, and mentor reviews.",
-    category: "UI/UX Design",
-    tags: ["EdTech", "Learning Platform"],
-    platforms: ["web", "android", "ios"],
-    visualVariant: "edutech",
-    year: "2025",
-    industry: "Education Technology",
-    impactMetric: "45,000+ tech learners mentored",
-    overview: "We designed and built a complete learning platform for tech bootcamps, with project scoring, mentor review queues, and clear progress milestones.",
-    challenge: "Instructors needed an easy way to review hundreds of student assignments every week.",
-    solution: "We created a simple grading workspace for mentors and a clean progress dashboard for students.",
-    outcomes: [
-      "Course completion rose from 64% to 88%",
-      "Mentors review assignments 2.3x faster",
-      "One shared design for web and mobile",
-    ],
-    techStack: ["React", "Tailwind CSS", "Node.js", "PostgreSQL"],
-    serviceSlug: "product-design",
-  },
-  {
-    id: "p6",
-    slug: "arthabank-executive-analytics",
-    clientName: "ArthaBank",
-    title: "ArthaBank Risk & Ops Cockpit",
-    subtitle: "Automatic reports and AI alerts for a bank's compliance team.",
-    category: "Enterprise & AI",
-    tags: ["Enterprise", "AI Analytics"],
-    platforms: ["web"],
-    visualVariant: "analytics",
-    year: "2025",
-    industry: "Banking & Enterprise",
-    impactMetric: "Daily reports are 85% faster",
-    overview: "We turned an old in-house reporting system into a secure web platform with automatic data checks, live dashboards, and AI summaries of unusual transactions.",
-    challenge: "Analysts waited up to 6 hours every morning for their reports to finish.",
-    solution: "We made the data update continuously, gave each role its own view, and built a dashboard that answers questions in seconds.",
-    outcomes: [
-      "Daily compliance reports cut from 6 hours to 12 minutes",
-      "Zero data errors during external audits",
-      "24 in-house engineers trained in clean coding practices",
-    ],
-    techStack: ["TypeScript", "React", "Go", "ClickHouse", "Docker"],
-    serviceSlug: "tech-training-consulting",
-  },
   {
     id: "p7",
     slug: "roti-tulus-bakery-landing-page",
@@ -668,68 +517,39 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   },
 ];
 
-export const TESTIMONIALS: TestimonialItem[] = [
-  {
-    id: "t1",
-    name: "Rendra Pratama",
-    role: "VP of Engineering",
-    company: "NusaPay",
-    initials: "RP",
-    accentBg: "#DCEAFF",
-    quote: "Digilab by Haltev works with real discipline and always keeps us in the loop. Every step was planned carefully, tested well, and delivered on time.",
-  },
-  {
-    id: "t2",
-    name: "Dr. Nadia Kusuma",
-    role: "Chief Product Officer",
-    company: "MediLink Care",
-    initials: "NK",
-    accentBg: "#D8F3FF",
-    quote: "Digilab by Haltev changed how our doctors care for patients. They quickly turned our complicated clinic process into a platform our doctors and patients actually enjoy using.",
-  },
-  {
-    id: "t3",
-    name: "Budi Santoso",
-    role: "Head of Digital Operations",
-    company: "LogiTrack ID",
-    initials: "BS",
-    accentBg: "#E6EEFF",
-    quote: "They did more than write code. They questioned our assumptions, upgraded our tracking system, and left our team with clear guides and strong support after launch.",
-  },
-  {
-    id: "t4",
-    name: "Clarissa Wijaya",
-    role: "Director of Digital Commerce",
-    company: "UrbanMart",
-    initials: "CW",
-    accentBg: "#E0F7FA",
-    quote: "Since launching our new shopping app with Digilab by Haltev, checkouts keep growing and our team can release updates twice as fast without breaking things.",
-  },
-];
+/** Add only real, client-approved quotes. The home page hides the section while this is empty. */
+export const TESTIMONIALS: TestimonialItem[] = [];
 
 export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: "m1",
-    name: "Andika Putra",
-    role: "Managing Director & Principal Architect",
-    discipline: "System Architecture",
-    initials: "AP",
-    experience: "11+ years building large systems for fintech and big companies",
+    group: "leadership",
+    name: "Abdu Halim Wibowo",
+    role: "CEO of Haltev",
+    initials: "AH",
   },
   {
     id: "m2",
-    name: "Siti Rahmawati",
-    role: "Head of Product Design",
-    discipline: "UI/UX & Research",
-    initials: "SR",
-    experience: "9+ years leading design teams and user research",
+    group: "engineering",
+    name: "Vanya Mayazura Puspitaningrum",
+    role: "Lead Project Engineer",
+    initials: "VM",
+    experience: "5 years of experience",
   },
   {
     id: "m3",
-    name: "Dimas Nugroho",
-    role: "VP of Engineering",
-    discipline: "Mobile & Cloud Engineering",
-    initials: "DN",
-    experience: "10+ years leading mobile and cloud engineering teams",
+    group: "engineering",
+    name: "Andrea Suryatanaya",
+    role: "Product AI Engineer",
+    initials: "AS",
+    experience: "5 years of experience",
+  },
+  {
+    id: "m4",
+    group: "engineering",
+    name: "Akhmad Fadilla Akbar",
+    role: "Fullstack Engineer",
+    initials: "AF",
+    experience: "5 years of experience",
   },
 ];

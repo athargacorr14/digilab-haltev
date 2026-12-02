@@ -17,12 +17,10 @@ import { ProjectModal } from './ProjectModal';
 /** Categories whose project modal shows the swipeable live-website cards. */
 const WEBSITE_SHOWCASE_CATEGORIES: PortfolioCategory[] = ['Web Platform', 'UI/UX Design'];
 
+/** Only categories that have at least one project get a filter tab. */
 const CATEGORIES: ('All' | PortfolioCategory)[] = [
   'All',
-  'Mobile App',
-  'Web Platform',
-  'UI/UX Design',
-  'Enterprise & AI',
+  ...Array.from(new Set(PORTFOLIO_PROJECTS.map((project) => project.category))),
 ];
 
 export function PortfolioPage() {

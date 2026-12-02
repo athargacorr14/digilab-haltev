@@ -377,6 +377,7 @@ export function HomePage() {
       </section>
 
       {/* 6. TESTIMONIALS CAROUSEL */}
+      {TESTIMONIALS.length > 0 && (
       <section className="py-20 bg-[#F8FAFC] border-t border-slate-100">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-10 mb-12">
@@ -454,6 +455,7 @@ export function HomePage() {
           </div>
         </div>
       </section>
+      )}
 
       {/* 7. CTA SECTION */}
       <section className="py-20 bg-white">

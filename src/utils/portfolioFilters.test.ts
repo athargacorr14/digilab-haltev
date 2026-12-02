@@ -13,13 +13,13 @@ test('filterProjects filters by category and search query accurately', () => {
   const all = filterProjects(PORTFOLIO_PROJECTS, 'All', '');
   assert.equal(all.length, PORTFOLIO_PROJECTS.length);
 
-  const mobile = filterProjects(PORTFOLIO_PROJECTS, 'Mobile App', '');
-  assert.equal(mobile.length, 2);
-  assert.ok(mobile.every((p) => p.category === 'Mobile App'));
+  const web = filterProjects(PORTFOLIO_PROJECTS, 'Web Platform', '');
+  assert.equal(web.length, 3);
+  assert.ok(web.every((p) => p.category === 'Web Platform'));
 
-  const searchByTech = filterProjects(PORTFOLIO_PROJECTS, 'All', 'flutter');
+  const searchByTech = filterProjects(PORTFOLIO_PROJECTS, 'All', 'camera api');
   assert.equal(searchByTech.length, 1);
-  assert.equal(searchByTech[0].slug, 'nusapay-superwallet');
+  assert.equal(searchByTech[0].slug, 'aryati-eyewear-landing-page');
 
   const noMatch = filterProjects(PORTFOLIO_PROJECTS, 'Web Platform', 'nonexistent-keyword');
   assert.equal(noMatch.length, 0);

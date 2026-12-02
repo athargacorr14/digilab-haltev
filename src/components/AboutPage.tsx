@@ -3,9 +3,10 @@
 import Link from 'next/link';
 import React from 'react';
 import { ArrowRight, MapPin } from 'lucide-react';
-import { SITE_CONFIG, TEAM_MEMBERS } from '../data/siteConfig';
-import { localizeSite, localizeStats, localizeTeamMember } from '../i18n/content';
+import { SITE_CONFIG } from '../data/siteConfig';
+import { localizeSite, localizeStats } from '../i18n/content';
 import { useLanguage } from '../i18n/LanguageProvider';
+import { TeamCarousel } from './TeamCarousel';
 
 export function AboutPage() {
   const { lang, t } = useLanguage();
@@ -78,28 +79,7 @@ export function AboutPage() {
 
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#0F172A] tracking-tight mb-8">
-            {t.about.leadershipTitle}
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-7 mb-14">
-            {TEAM_MEMBERS.map((m) => localizeTeamMember(m, lang)).map((member) => (
-              <div
-                key={member.id}
-                className="rounded-2xl border border-slate-200 bg-white p-6 flex items-start gap-4"
-              >
-                <div className="w-14 h-14 rounded-2xl bg-[#EFF6FF] text-[#0066FF] font-display font-bold text-lg flex items-center justify-center shrink-0">
-                  {member.initials}
-                </div>
-                <div>
-                  <h3 className="font-display font-bold text-lg text-[#0F172A]">{member.name}</h3>
-                  <p className="text-xs font-semibold text-[#0066FF] mb-2">
-                    {member.role} · {member.discipline}
-                  </p>
-                  <p className="text-xs text-[#475569] leading-relaxed">{member.experience}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <TeamCarousel />
 
           <div className="rounded-2xl bg-[#EFF6FF] border border-[#0066FF]/15 p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="flex items-start gap-4">

@@ -34,97 +34,35 @@ function PlatformIcon({ platform }: { platform: PlatformType }) {
 }
 
 function CustomUiVisual({
-  variant,
   title,
   clientName,
   subtitle,
   liveUrl,
 }: {
-  variant?: PortfolioProject['visualVariant'];
   title: string;
   clientName?: string;
   subtitle?: string;
   liveUrl?: string;
 }) {
   const { t } = useLanguage();
-  if (variant === 'landing') {
-    const host = liveUrl ? liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '') : 'umkm.site';
-    return (
-      <div className="w-full h-full bg-gradient-to-br from-[#FFF4E6] via-[#FDE7CC] to-[#F6C99A] p-5 flex items-center justify-center">
-        <div className="w-full rounded-xl bg-white shadow-lg overflow-hidden border border-black/5">
-          <div className="flex items-center gap-1.5 px-3 py-2 bg-slate-50 border-b border-slate-100">
-            <span className="w-2 h-2 rounded-full bg-red-300" />
-            <span className="w-2 h-2 rounded-full bg-amber-300" />
-            <span className="w-2 h-2 rounded-full bg-emerald-300" />
-            <span className="ml-2 flex-1 truncate rounded bg-white px-2 py-0.5 text-[10px] font-mono text-slate-400 border border-slate-100">
-              {host}
-            </span>
-          </div>
-          <div className="px-4 py-5 text-center">
-            <p className="font-display font-extrabold text-lg text-[#7A3E12]">{clientName ?? title}</p>
-            <p className="mt-1 text-[11px] text-[#9A5B2B] line-clamp-2">{subtitle}</p>
-            <span className="mt-3 inline-block rounded-full bg-[#7A3E12] px-3 py-1 text-[10px] font-semibold text-white">
-              {t.project.orderNow}
-            </span>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (variant === 'edutech') {
-    return (
-      <div className="w-full h-full bg-gradient-to-br from-[#0052CC] via-[#0066FF] to-[#00C2FF] p-5 flex flex-col justify-between text-white">
-        <div className="flex items-center justify-between text-xs opacity-90">
-          <span className="font-mono">EduHub LMS</span>
-          <span>Cohort 2025</span>
-        </div>
-        <div className="bg-white/95 text-[#0F172A] rounded-xl p-3.5 shadow-lg space-y-2.5">
-          <div className="flex items-center justify-between">
-            <span className="font-display font-bold text-xs">{title}</span>
-            <span className="text-[11px] font-semibold text-[#0066FF] tabular-nums">88% Done</span>
-          </div>
-          <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
-            <div className="h-full w-[88%] rounded-full bg-[#0066FF]" />
-          </div>
-          <div className="grid grid-cols-3 gap-2 pt-1 text-[10px] text-slate-600">
-            <div className="rounded-lg bg-[#EFF6FF] p-2">
-              <p className="font-bold text-[#0066FF] tabular-nums">12</p>
-              <p>Modules</p>
-            </div>
-            <div className="rounded-lg bg-slate-50 p-2">
-              <p className="font-bold text-[#0F172A] tabular-nums">2.3x</p>
-              <p>Review</p>
-            </div>
-            <div className="rounded-lg bg-slate-50 p-2">
-              <p className="font-bold text-emerald-600 tabular-nums">45K+</p>
-              <p>Learners</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
+  const host = liveUrl ? liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '') : '';
   return (
-    <div className="w-full h-full bg-gradient-to-br from-[#0A1628] via-[#0F294A] to-[#0066FF] p-5 flex flex-col justify-between text-white">
-      <div className="flex items-center justify-between text-xs text-slate-300">
-        <span className="font-mono">ArthaBank Ops</span>
-        <span className="text-[#00C2FF] tabular-nums">SLA 99.98%</span>
-      </div>
-      <div className="bg-slate-900/85 border border-white/15 rounded-xl p-3.5 space-y-3">
-        <div className="flex items-center justify-between">
-          <span className="font-display font-semibold text-xs text-white">{title}</span>
-          <span className="text-[11px] text-[#00C2FF] tabular-nums">12m Batch</span>
+    <div className="w-full h-full bg-gradient-to-br from-[#FFF4E6] via-[#FDE7CC] to-[#F6C99A] p-5 flex items-center justify-center">
+      <div className="w-full rounded-xl bg-white shadow-lg overflow-hidden border border-black/5">
+        <div className="flex items-center gap-1.5 px-3 py-2 bg-slate-50 border-b border-slate-100">
+          <span className="w-2 h-2 rounded-full bg-red-300" />
+          <span className="w-2 h-2 rounded-full bg-amber-300" />
+          <span className="w-2 h-2 rounded-full bg-emerald-300" />
+          <span className="ml-2 flex-1 truncate rounded bg-white px-2 py-0.5 text-[10px] font-mono text-slate-400 border border-slate-100">
+            {host}
+          </span>
         </div>
-        <div className="flex items-end gap-1.5 h-14">
-          {[42, 65, 54, 80, 68, 92, 85, 98].map((val, idx) => (
-            <div
-              key={idx}
-              className="flex-1 rounded-t bg-gradient-to-t from-[#0066FF] to-[#00C2FF]"
-              style={{ height: `${val}%` }}
-            />
-          ))}
+        <div className="px-4 py-5 text-center">
+          <p className="font-display font-extrabold text-lg text-[#7A3E12]">{clientName ?? title}</p>
+          <p className="mt-1 text-[11px] text-[#9A5B2B] line-clamp-2">{subtitle}</p>
+          <span className="mt-3 inline-block rounded-full bg-[#7A3E12] px-3 py-1 text-[10px] font-semibold text-white">
+            {t.project.orderNow}
+          </span>
         </div>
       </div>
     </div>
@@ -153,7 +91,6 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
             />
           ) : (
             <CustomUiVisual
-              variant={project.visualVariant}
               title={project.title}
               clientName={project.clientName}
               subtitle={project.subtitle}

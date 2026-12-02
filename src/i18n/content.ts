@@ -20,102 +20,6 @@ type ProjectTranslation = Pick<
 > & { title?: string };
 
 const PROJECTS_ID: Record<string, ProjectTranslation> = {
-  'nusapay-superwallet': {
-    subtitle: 'Aplikasi bank untuk bayar QRIS, menabung sesuai target, dan memantau keuangan.',
-    tags: ['Fintech', 'Bank Digital'],
-    industry: 'Layanan Keuangan',
-    impactMetric: '2,4 juta+ orang bertransaksi setiap bulan',
-    overview:
-      'Kami membangun ulang aplikasi mobile banking NusaPay agar pengguna bisa bayar dengan QRIS, memantau keuangan, dan menabung sesuai target, semuanya dalam satu aplikasi yang cepat.',
-    challenge:
-      'Aplikasi lama butuh 4 detik untuk terbuka, dan banyak pengguna baru menyerah saat proses verifikasi identitas.',
-    solution:
-      'Kami membangun ulang aplikasinya dengan struktur yang lebih rapi, pendaftaran dengan sidik jari atau wajah, dan saldo yang langsung ter-update.',
-    outcomes: [
-      'Pengguna yang berhenti saat mendaftar turun 41% dalam 60 hari',
-      '99,97% sesi berjalan tanpa crash di lebih dari 140 model ponsel',
-      'Rating rata-rata 4,8 di App Store dan Google Play',
-    ],
-  },
-  'medilink-telehealth-suite': {
-    subtitle: 'Sistem konsultasi online untuk dokter dan aplikasi pendamping untuk pasien.',
-    tags: ['Kesehatan', 'Telemedisin'],
-    industry: 'Kesehatan',
-    impactMetric: '180 ribu+ konsultasi online setiap bulan',
-    overview:
-      'Satu dashboard web untuk dokter dan satu aplikasi mobile untuk pasien, dipakai di 38 klinik mitra untuk konsultasi video, resep digital, dan pemantauan kesehatan.',
-    challenge: 'Dokter harus berpindah-pindah di antara tiga aplikasi berbeda untuk jadwal, catatan medis, dan panggilan video.',
-    solution:
-      'Kami mendesain dan membangun satu ruang kerja untuk dokter, lengkap dengan panggilan video dan resep yang langsung terkirim ke apotek.',
-    outcomes: [
-      'Pekerjaan administrasi per konsultasi berkurang 35%',
-      'Data pasien dan hasil lab tersinkron otomatis, tanpa ketik ulang',
-      'Catatan aktivitas dan pengaturan akses lengkap untuk setiap cabang klinik',
-    ],
-  },
-  'logitrack-fleet-command': {
-    subtitle: 'Pelacakan pengiriman antarpulau secara langsung, dengan perencanaan rute yang lebih cerdas.',
-    tags: ['Logistik', 'Rantai Pasok'],
-    industry: 'Logistik & Distribusi',
-    impactMetric: 'Truk yang jalan kosong berkurang 22%',
-    overview:
-      'Pusat kendali yang melacak lebih dari 1.400 kendaraan dan kontainer di seluruh Indonesia, memprediksi keterlambatan dengan AI, dan mencatat bukti pengiriman dari pengemudi.',
-    challenge: 'Tim pengiriman memantau kiriman antarpulau hanya dengan spreadsheet dan pesan WhatsApp.',
-    solution:
-      'Kami membangun sistem pelacakan langsung dan layar pengiriman yang mudah dibaca serta memberi tanda bila ada masalah, ditambah tampilan tablet untuk tim lapangan.',
-    outcomes: [
-      'GPS dan kepadatan pelabuhan terpantau langsung di 18 hub',
-      'Efisiensi bahan bakar dan rute naik 22% di kuartal pertama',
-      'Pengecekan tagihan dipangkas dari 5 hari menjadi 4 jam',
-    ],
-  },
-  'urbanmart-omnichannel-commerce': {
-    subtitle: 'Aplikasi belanja dengan pencarian cepat dan checkout sekali ketuk.',
-    tags: ['E-Commerce', 'Gaya Hidup'],
-    industry: 'Ritel & Gaya Hidup',
-    impactMetric: '54% lebih banyak orang menyelesaikan checkout',
-    overview:
-      'Aplikasi belanja untuk peritel gaya hidup multi-brand yang menghubungkan stok toko secara langsung dengan rekomendasi gaya pribadi dan penjemputan kurir instan.',
-    challenge: 'Filter produk yang lambat dan checkout yang panjang membuat lebih dari 68% pembeli meninggalkan keranjangnya.',
-    solution:
-      'Kami membuat pencarian jadi instan, memangkas checkout menjadi 2 langkah, dan menggabungkan poin loyalitas untuk belanja online maupun di toko.',
-    outcomes: [
-      'Checkout lewat ponsel yang selesai naik 54%',
-      'Pencarian dan filter merespons dalam waktu kurang dari 0,12 detik',
-      'Lebih dari 1,1 juta unduhan dalam 8 bulan pertama',
-    ],
-  },
-  'eduhub-learning-ecosystem': {
-    subtitle: 'Platform belajar untuk bootcamp coding, kelas langsung, dan review dari mentor.',
-    tags: ['EdTech', 'Platform Belajar'],
-    industry: 'Teknologi Pendidikan',
-    impactMetric: '45.000+ peserta belajar teknologi dibimbing',
-    overview:
-      'Kami mendesain dan membangun platform belajar lengkap untuk bootcamp teknologi, dengan penilaian proyek, antrean review mentor, dan target progres yang jelas.',
-    challenge: 'Para instruktur butuh cara mudah untuk memeriksa ratusan tugas peserta setiap minggu.',
-    solution: 'Kami membuat ruang penilaian yang sederhana untuk mentor dan dashboard progres yang rapi untuk peserta.',
-    outcomes: [
-      'Tingkat kelulusan kursus naik dari 64% menjadi 88%',
-      'Mentor memeriksa tugas 2,3x lebih cepat',
-      'Satu desain yang sama untuk web dan aplikasi mobile',
-    ],
-  },
-  'arthabank-executive-analytics': {
-    subtitle: 'Laporan otomatis dan peringatan AI untuk tim kepatuhan sebuah bank.',
-    tags: ['Enterprise', 'Analitik AI'],
-    industry: 'Perbankan & Enterprise',
-    impactMetric: 'Laporan harian 85% lebih cepat',
-    overview:
-      'Kami mengubah sistem laporan lama milik bank menjadi platform web yang aman, dengan pengecekan data otomatis, dashboard yang selalu ter-update, dan ringkasan AI untuk transaksi yang tidak wajar.',
-    challenge: 'Para analis harus menunggu hingga 6 jam setiap pagi sampai laporannya selesai.',
-    solution:
-      'Kami membuat data ter-update terus-menerus, memberi setiap peran tampilannya sendiri, dan membangun dashboard yang menjawab pertanyaan dalam hitungan detik.',
-    outcomes: [
-      'Laporan kepatuhan harian dipangkas dari 6 jam menjadi 12 menit',
-      'Nol kesalahan data saat audit eksternal',
-      '24 engineer internal dilatih menulis kode yang rapi',
-    ],
-  },
   'roti-tulus-bakery-landing-page': {
     title: 'Landing Page Roti Tulus Bakery',
     subtitle: 'Etalase online yang hangat untuk toko roti rumahan.',
@@ -172,28 +76,7 @@ const PROJECTS_ID: Record<string, ProjectTranslation> = {
   },
 };
 
-const TESTIMONIALS_ID: Record<string, Pick<TestimonialItem, 'role' | 'quote'>> = {
-  t1: {
-    role: 'VP of Engineering',
-    quote:
-      'Digilab by Haltev bekerja dengan sangat disiplin dan selalu melibatkan kami. Setiap tahap direncanakan dengan cermat, diuji dengan baik, dan selesai tepat waktu.',
-  },
-  t2: {
-    role: 'Chief Product Officer',
-    quote:
-      'Digilab by Haltev mengubah cara dokter kami melayani pasien. Mereka dengan cepat mengubah proses klinik kami yang rumit menjadi platform yang benar-benar disukai dokter dan pasien.',
-  },
-  t3: {
-    role: 'Head of Digital Operations',
-    quote:
-      'Mereka tidak sekadar menulis kode. Mereka berani mempertanyakan asumsi kami, memperbarui sistem pelacakan kami, dan meninggalkan panduan yang jelas serta dukungan yang kuat setelah peluncuran.',
-  },
-  t4: {
-    role: 'Director of Digital Commerce',
-    quote:
-      'Sejak meluncurkan aplikasi belanja baru bersama Digilab by Haltev, jumlah checkout terus naik dan tim kami bisa merilis update dua kali lebih cepat tanpa merusak fitur lain.',
-  },
-};
+const TESTIMONIALS_ID: Record<string, Pick<TestimonialItem, 'role' | 'quote'>> = {};
 
 const STATS_ID: Record<string, { label: string; description: string }> = {
   projects: { label: 'Proyek', description: 'Proyek yang selesai dengan hasil memuaskan.' },
@@ -203,22 +86,11 @@ const STATS_ID: Record<string, { label: string; description: string }> = {
   retention: { label: 'Kembali Lagi', description: 'klien kami kembali bekerja sama dengan kami.' },
 };
 
-const TEAM_ID: Record<string, Pick<TeamMember, 'role' | 'discipline' | 'experience'>> = {
-  m1: {
-    role: 'Managing Director & Principal Architect',
-    discipline: 'Arsitektur Sistem',
-    experience: '11+ tahun membangun sistem besar untuk fintech dan perusahaan besar',
-  },
-  m2: {
-    role: 'Head of Product Design',
-    discipline: 'UI/UX & Riset',
-    experience: '9+ tahun memimpin tim desain dan riset pengguna',
-  },
-  m3: {
-    role: 'VP of Engineering',
-    discipline: 'Mobile & Cloud Engineering',
-    experience: '10+ tahun memimpin tim engineering mobile dan cloud',
-  },
+const TEAM_ID: Record<string, Partial<Pick<TeamMember, 'role' | 'experience'>>> = {
+  m1: { role: 'CEO Haltev' },
+  m2: { experience: 'Pengalaman 5 tahun' },
+  m3: { experience: 'Pengalaman 5 tahun' },
+  m4: { experience: 'Pengalaman 5 tahun' },
 };
 
 const SITE_ID = {

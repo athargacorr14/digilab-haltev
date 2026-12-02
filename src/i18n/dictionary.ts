@@ -86,6 +86,9 @@ const en = {
       },
     ],
     leadershipTitle: 'Our leadership',
+    engineeringTitle: 'Technical team',
+    prevTeam: 'Previous team group',
+    nextTeam: 'Next team group',
     visit: 'Visit our office',
   },
   contact: {
@@ -318,6 +321,9 @@ const id: Dictionary = {
       },
     ],
     leadershipTitle: 'Pimpinan kami',
+    engineeringTitle: 'Tim teknisi',
+    prevTeam: 'Grup tim sebelumnya',
+    nextTeam: 'Grup tim berikutnya',
     visit: 'Kunjungi kantor kami',
   },
   contact: {
